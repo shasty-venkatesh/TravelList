@@ -1,5 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navigation from "@/components/Navigation";
+import { SessionProvider } from "next-auth/react";
+import ClientProvider from "@/components/ClientProvider";
+import { CheckListProvider } from "@/components/useCheckList";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +24,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-amber-50`}
       >
-        {children}
+        <CheckListProvider>
+          <ClientProvider>
+            <Navigation />
+            <main>{children}</main>
+          </ClientProvider>
+        </CheckListProvider>
       </body>
     </html>
   );
